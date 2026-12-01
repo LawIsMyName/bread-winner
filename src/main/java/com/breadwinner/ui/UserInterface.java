@@ -96,7 +96,7 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> System.out.println("\nTODO: Add Sandwich");
                 case 2 -> addDrink();
-                case 3 -> System.out.println("\nTODO: Add Chips");
+                case 3 -> addChips();
                 case 4 -> System.out.println("\nTODO: Checkout");
                 case 0 -> {
                     order = null;
@@ -140,6 +140,29 @@ public class UserInterface {
 
         System.out.println("\nDrink added successfully!");
         System.out.println("Price: $" + drink.getPrice());
+    }
+
+    private void addChips() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                      ADD CHIPS
+        =====================================================================
+
+                                 All chips - $1.50
+
+        =====================================================================
+        """);
+
+        String type = promptForString("Enter chip type: ");
+
+        Chips chips = new Chips(type);
+        order.addProduct(chips);
+
+        System.out.println("\nChips added successfully!");
+        System.out.println("Price: $" + chips.getPrice());
     }
 
     // --------------------------------------------------- input helpers
