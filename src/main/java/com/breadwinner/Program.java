@@ -1,7 +1,6 @@
 package com.breadwinner;
 
 import com.breadwinner.model.*;
-import pluralsight.model.*;
 
 public class Program {
     public static void main(String[] args) {
