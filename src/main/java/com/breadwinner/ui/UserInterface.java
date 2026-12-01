@@ -35,6 +35,8 @@ public class UserInterface {
 
     public void runHomeScreen() {
 
+        displayWelcomeBanner();
+
         boolean running = true;
 
         while (running) {
