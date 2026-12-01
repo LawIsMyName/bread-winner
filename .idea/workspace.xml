@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1a3b2dda-34b7-40c0-b516-697441141113" name="Changes" comment="Fix files and package issues">
-      <change afterPath="$PROJECT_DIR$/src/main/java/pluralsight/data/ReceiptFileManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/pluralsight/model/Drink.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/pluralsight/model/Product.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/pluralsight/ui/UserInterface.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="1a3b2dda-34b7-40c0-b516-697441141113" name="Changes" comment="Create product interface for order items">
+      <change beforePath="$PROJECT_DIR$/src/main/java/pluralsight/model/Product.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/pluralsight/ui/Product.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/pluralsight/Program.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -165,6 +161,8 @@
     <MESSAGE value="Initial commit" />
     <MESSAGE value="Second initialization" />
     <MESSAGE value="Fix files and package issues" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix files and package issues" />
+    <MESSAGE value="Add all classes into respective packages" />
+    <MESSAGE value="Create product interface for order items" />
+    <option name="LAST_COMMIT_MESSAGE" value="Create product interface for order items" />
   </component>
 </project>

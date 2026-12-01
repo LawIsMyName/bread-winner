@@ -1,4 +1,6 @@
-package pluralsight.model;
+package pluralsight.ui;
+
+import java.math.BigDecimal;
 
 public interface Product {
 
