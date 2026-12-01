@@ -41,61 +41,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000000000015403" />
-      <entry key="MS500" value="1.0046889022554117" />
-      <entry key="S2" value="1.3933169692377665" />
-      <entry key="S5" value="2.0336578110128314" />
-      <entry key="S10" value="2.56392158811399" />
-      <entry key="S30" value="4.989525571363914" />
-      <entry key="S60" value="7.829427039845198" />
-      <entry key="M2" value="12.362494801153716" />
-      <entry key="M5" value="29.99872763802471" />
-      <entry key="M10" value="63.65925343766399" />
-      <entry key="M15" value="88.92644251670998" />
-      <entry key="M30" value="129.48730919222183" />
-      <entry key="H1" value="158.5739130958967" />
-      <entry key="H2" value="176.09795686216006" />
-      <entry key="H4" value="185.73102341190474" />
-      <entry key="D1" value="194.24246180172545" />
-      <entry key="W1" value="195.74777012927277" />
+      <entry key="MS100" value="1.013417785311602" />
+      <entry key="MS500" value="1.5645749232335282" />
+      <entry key="S2" value="3.5942442925681166" />
+      <entry key="S5" value="6.172367493489851" />
+      <entry key="S10" value="8.704286597165632" />
+      <entry key="S30" value="12.422062393354196" />
+      <entry key="S60" value="15.475589143927376" />
+      <entry key="M2" value="20.482002146987075" />
+      <entry key="M5" value="34.874511127819964" />
+      <entry key="M10" value="64.20078758069069" />
+      <entry key="M15" value="90.05761072008706" />
+      <entry key="M30" value="137.14021345971094" />
+      <entry key="H1" value="174.41201835286944" />
+      <entry key="H2" value="198.0912398430941" />
+      <entry key="H4" value="211.46949559174658" />
+      <entry key="D1" value="223.49384265350756" />
+      <entry key="W1" value="225.63985055300265" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.905074005E-315" />
-      <entry key="S2" value="2.4998118197273507E-79" />
-      <entry key="S5" value="3.623789204536699E-32" />
-      <entry key="S10" value="1.9036252794435922E-16" />
-      <entry key="S30" value="5.752551751434168E-6" />
-      <entry key="S60" value="0.002399559983868246" />
-      <entry key="M2" value="0.05050909694107702" />
-      <entry key="M5" value="0.42966077780337575" />
-      <entry key="M10" value="1.1558286775744289" />
-      <entry key="M15" value="1.6977985091142613" />
-      <entry key="M30" value="2.568430016620425" />
-      <entry key="H1" value="3.1938694611050904" />
-      <entry key="H2" value="3.5711413915025823" />
-      <entry key="H4" value="3.7786690691435076" />
-      <entry key="D1" value="3.9621117469606193" />
-      <entry key="W1" value="3.9945623516011235" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.2770244420079446E-149" />
+      <entry key="S5" value="2.769999456572238E-60" />
+      <entry key="S10" value="1.6643315344522654E-30" />
+      <entry key="S30" value="1.1850772486972377E-10" />
+      <entry key="S60" value="1.089117343398246E-5" />
+      <entry key="M2" value="0.003402836913416752" />
+      <entry key="M5" value="0.14605429169724737" />
+      <entry key="M10" value="0.6738880761246289" />
+      <entry key="M15" value="1.1849017805355069" />
+      <entry key="M30" value="2.1456843760619826" />
+      <entry key="H1" value="2.9192158800975916" />
+      <entry key="H2" value="3.4141419276075196" />
+      <entry key="H4" value="3.694673974571246" />
+      <entry key="D1" value="3.947295116424956" />
+      <entry key="W1" value="3.9924249261056097" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.8893425965533436E-5" />
-      <entry key="MS500" value="0.1411935931217554" />
-      <entry key="S2" value="0.9150184105761318" />
-      <entry key="S5" value="1.7143894613394455" />
-      <entry key="S10" value="2.357899169535293" />
-      <entry key="S30" value="4.904415557981649" />
-      <entry key="S60" value="7.7821435483586665" />
-      <entry key="M2" value="12.378361199577824" />
-      <entry key="M5" value="30.399513834775792" />
-      <entry key="M10" value="64.79152928837097" />
-      <entry key="M15" value="90.60488615122149" />
-      <entry key="M30" value="132.0434664909139" />
-      <entry key="H1" value="161.76079094618552" />
-      <entry key="H2" value="179.66535523320923" />
-      <entry key="H4" value="189.50775439378953" />
-      <entry key="D1" value="198.2042408507208" />
-      <entry key="W1" value="199.742284709529" />
+      <entry key="MS100" value="0.9856156965634923" />
+      <entry key="MS500" value="1.5553979657998915" />
+      <entry key="S2" value="3.588937309087411" />
+      <entry key="S5" value="6.167399868818838" />
+      <entry key="S10" value="8.699249926388173" />
+      <entry key="S30" value="12.418611059939883" />
+      <entry key="S60" value="15.47229908999106" />
+      <entry key="M2" value="20.480356369962813" />
+      <entry key="M5" value="35.00906026582327" />
+      <entry key="M10" value="64.85995027019163" />
+      <entry key="M15" value="91.22830479240518" />
+      <entry key="M30" value="139.27527504996252" />
+      <entry key="H1" value="177.32465352486304" />
+      <entry key="H2" value="201.50170678071333" />
+      <entry key="H4" value="215.1622259536736" />
+      <entry key="D1" value="227.4407981668672" />
+      <entry key="W1" value="229.63222656796248" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -129,6 +129,26 @@
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Pluralsight\Capstones\bread-winner\src\main\java" />
     </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="Program" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="pluralsight.ui.Program" />
+      <module name="bread-winner" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pluralsight.ui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Program" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
