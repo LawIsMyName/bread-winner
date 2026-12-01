@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1a3b2dda-34b7-40c0-b516-697441141113" name="Changes" comment="Add free regular toppings, sauces, and sides">
-      <change beforePath="$PROJECT_DIR$/src/main/java/pluralsight/model/Sandwich.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/pluralsight/model/Sandwich.java" afterDir="false" />
+    <list default="true" id="1a3b2dda-34b7-40c0-b516-697441141113" name="Changes" comment="Add Sandwich class with dynamic topping price calculations">
+      <change beforePath="$PROJECT_DIR$/src/main/java/pluralsight/model/Order.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/pluralsight/model/Order.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -173,6 +173,7 @@
     <MESSAGE value="Create abstract Topping for sandwich toppings" />
     <MESSAGE value="Add free regular toppings, sauces, and sides" />
     <MESSAGE value="Add free regular toppings, sauces, and sides" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add free regular toppings, sauces, and sides" />
+    <MESSAGE value="Add Sandwich class with dynamic topping price calculations" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Sandwich class with dynamic topping price calculations" />
   </component>
 </project>
