@@ -168,6 +168,32 @@ public class UserInterface {
         };
     }
 
+    private int selectSandwichSize() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                     SELECT SIZE
+        =====================================================================
+
+                                 [1] 4 inch  - $5.50
+                                 [2] 8 inch  - $7.00
+                                 [3] 12 inch - $8.50
+
+        =====================================================================
+        """);
+
+        int choice = promptForChoice("Select sandwich size: ", 1, 3);
+
+        return switch (choice) {
+            case 1 -> 4;
+            case 2 -> 8;
+            case 3 -> 12;
+            default -> 0;
+        };
+    }
+
     private void addDrink() {
 
         System.out.println("""
