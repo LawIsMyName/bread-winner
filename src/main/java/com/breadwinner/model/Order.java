@@ -1,6 +1,4 @@
-package pluralsight.model;
-
-import pluralsight.ui.Product;
+package com.breadwinner.model;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

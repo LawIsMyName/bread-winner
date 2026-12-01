@@ -1,5 +1,6 @@
-package pluralsight.ui;
+package com.breadwinner;
 
+import com.breadwinner.model.*;
 import pluralsight.model.*;
 
 public class Program {
