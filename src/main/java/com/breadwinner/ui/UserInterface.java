@@ -140,6 +140,34 @@ public class UserInterface {
         System.out.println("=====================================================================");
     }
 
+    private String selectBread() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                     SELECT BREAD
+        =====================================================================
+
+                                 [1] White
+                                 [2] Wheat
+                                 [3] Rye
+                                 [4] Wrap
+
+        =====================================================================
+        """);
+
+        int choice = promptForChoice("Select bread: ", 1, 4);
+
+        return switch (choice) {
+            case 1 -> "White";
+            case 2 -> "Wheat";
+            case 3 -> "Rye";
+            case 4 -> "Wrap";
+            default -> "";
+        };
+    }
+
     private void addDrink() {
 
         System.out.println("""
