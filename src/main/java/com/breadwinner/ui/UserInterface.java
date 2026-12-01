@@ -95,7 +95,7 @@ public class UserInterface {
 
             switch (choice) {
                 case 1 -> System.out.println("\nTODO: Add Sandwich");
-                case 2 -> System.out.println("\nTODO: Add Drink");
+                case 2 -> addDrink();
                 case 3 -> System.out.println("\nTODO: Add Chips");
                 case 4 -> System.out.println("\nTODO: Checkout");
                 case 0 -> {
@@ -106,6 +106,40 @@ public class UserInterface {
                 default -> System.out.println("\nInvalid option. Please try again.");
             }
         }
+    }
+
+    private void addDrink() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                      ADD DRINK
+        =====================================================================
+
+                                 [1] Small  - $2.00
+                                 [2] Medium - $2.50
+                                 [3] Large  - $3.00
+
+        =====================================================================
+        """);
+
+        int choice = promptForChoice("Select drink size: ", 1, 3);
+
+        String size = switch (choice) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "";
+        };
+
+        String flavor = promptForString("Enter drink flavor: ");
+
+        Drink drink = new Drink(size, flavor);
+        order.addProduct(drink);
+
+        System.out.println("\nDrink added successfully!");
+        System.out.println("Price: $" + drink.getPrice());
     }
 
     // --------------------------------------------------- input helpers
@@ -139,7 +173,6 @@ public class UserInterface {
             }
         }
     }
-
 
     private int promptForInt(String prompt) {
 
