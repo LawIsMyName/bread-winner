@@ -69,6 +69,43 @@ public class UserInterface {
 
     private void runOrderScreen() {
 
+        order = new Order();
+
+        boolean ordering = true;
+
+        while (ordering) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                         ORDER SCREEN
+            =====================================================================
+
+                                     [1] Add Sandwich
+                                     [2] Add Drink
+                                     [3] Add Chips
+                                     [4] Checkout
+                                     [0] Cancel Order
+
+            =====================================================================
+            """);
+
+            int choice = promptForInt("Select an option: ");
+
+            switch (choice) {
+                case 1 -> System.out.println("\nTODO: Add Sandwich");
+                case 2 -> System.out.println("\nTODO: Add Drink");
+                case 3 -> System.out.println("\nTODO: Add Chips");
+                case 4 -> System.out.println("\nTODO: Checkout");
+                case 0 -> {
+                    order = null;
+                    System.out.println("\nOrder canceled.");
+                    ordering = false;
+                }
+                default -> System.out.println("\nInvalid option. Please try again.");
+            }
+        }
     }
 
     // --------------------------------------------------- input helpers
