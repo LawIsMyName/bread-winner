@@ -1,7 +1,7 @@
 package com.breadwinner.ui;
 
 import com.breadwinner.model.Order;
-
+import com.breadwinner.model.*;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -170,6 +170,20 @@ public class UserInterface {
             }
 
             System.out.println("Please enter Y or N.");
+        }
+    }
+
+    private int promptForChoice(String prompt, int min, int max) {
+
+        while (true) {
+
+            int choice = promptForInt(prompt);
+
+            if (choice >= min && choice <= max) {
+                return choice;
+            }
+
+            System.out.println("Invalid option. Please try again.");
         }
     }
 }
