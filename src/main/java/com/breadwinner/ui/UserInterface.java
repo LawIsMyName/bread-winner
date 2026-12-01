@@ -96,7 +96,7 @@ public class UserInterface {
             int choice = promptForInt("Select an option: ");
 
             switch (choice) {
-                case 1 -> System.out.println("\nTODO: Add Sandwich");
+                case 1 -> addSandwich();
                 case 2 -> addDrink();
                 case 3 -> addChips();
                 case 4 -> System.out.println("\nTODO: Checkout");
@@ -192,6 +192,31 @@ public class UserInterface {
             case 3 -> 12;
             default -> 0;
         };
+    }
+
+    private void addSandwich() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                    ADD SANDWICH
+        =====================================================================
+        """);
+
+        String bread = selectBread();
+        int size = selectSandwichSize();
+
+        System.out.println("Selected bread: " + bread);
+        System.out.println("Selected size: " + size + " inch");
+
+        // TODO: Select meats
+        // TODO: Select cheeses
+        // TODO: Select regular toppings
+        // TODO: Select sauces
+        // TODO: Select sides
+        // TODO: Ask if toasted
+        // TODO: Add sandwich to order
     }
 
     private void addDrink() {
