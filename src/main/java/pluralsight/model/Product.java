@@ -1,4 +1,7 @@
 package pluralsight.model;
 
-public class Product {
+public interface Product {
+
+    BigDecimal getPrice();
+
 }
