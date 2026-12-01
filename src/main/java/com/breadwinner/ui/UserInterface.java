@@ -78,13 +78,29 @@ public class UserInterface {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
 
-            if (!input.isBlank()) {
-                return input;
+            boolean hasNumber = false;
+
+            for (int i = 0; i < input.length(); i++) {
+                char character = input.charAt(i);
+
+                if (character >= '0' && character <= '9') {
+                    hasNumber = true;
+                    break;
+                }
             }
 
-            System.out.println("Input cannot be empty.");
+            if (input.isBlank()) {
+                System.out.println("Input cannot be empty.");
+            } else if (input.contains("|")) {
+                System.out.println("Input cannot contain the pipe character (|).");
+            } else if (hasNumber) {
+                System.out.println("Input cannot contain numbers.");
+            } else {
+                return input;
+            }
         }
     }
+
 
     private int promptForInt(String prompt) {
 
@@ -97,6 +113,24 @@ public class UserInterface {
             } catch (NumberFormatException e) {
                 System.out.println("Please enter a valid number.");
             }
+        }
+    }
+
+    private boolean promptForYesNo(String prompt) {
+
+        while (true) {
+
+            String answer = promptForString(prompt);
+
+            if (answer.equalsIgnoreCase("Y")) {
+                return true;
+            }
+
+            if (answer.equalsIgnoreCase("N")) {
+                return false;
+            }
+
+            System.out.println("Please enter Y or N.");
         }
     }
 }
