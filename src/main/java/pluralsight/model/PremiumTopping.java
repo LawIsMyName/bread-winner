@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class PremiumTopping extends Topping {
 
-    private final String type;
+    private String type;
 
     private static final BigDecimal MEAT_4 = new BigDecimal("1.00");
     private static final BigDecimal MEAT_8 = new BigDecimal("2.00");

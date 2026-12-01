@@ -1,4 +1,71 @@
 package pluralsight.model;
 
-public class Sandwich {
+import pluralsight.ui.Product;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+
+public class Sandwich  implements Product {
+
+    private String bread;
+    private int size;
+    private boolean toasted;
+    private ArrayList<Topping> toppings;
+
+    private static final BigDecimal SMALL_PRICE = new BigDecimal("5.50");
+    private static final BigDecimal MEDIUM_PRICE = new BigDecimal("7.00");
+    private static final BigDecimal LARGE_PRICE = new BigDecimal("8.50");
+
+    public Sandwich(String bread, int size, boolean toasted) {
+        this.bread = bread;
+        this.size = size;
+        this.toasted = toasted;
+        this.toppings = new ArrayList<>();
+    }
+
+    public String getBread() {
+        return bread;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isToasted() {
+        return toasted;
+    }
+
+    public ArrayList<Topping> getToppings() {
+        return toppings;
+    }
+
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    }
+
+    public void removeTopping(Topping topping) {
+        toppings.remove(topping);
+    }
+
+    private BigDecimal getBasePrice() {
+
+        return switch (size) {
+            case 4 -> SMALL_PRICE;
+            case 8 -> MEDIUM_PRICE;
+            case 12 -> LARGE_PRICE;
+            default -> BigDecimal.ZERO;
+        };
+    }
+
+    @Override
+    public BigDecimal getPrice() {
+
+        BigDecimal total = getBasePrice();
+
+        for (Topping topping : toppings) {
+            total = total.add(topping.getPrice(size));
+        }
+
+        return total;
+    }
 }
