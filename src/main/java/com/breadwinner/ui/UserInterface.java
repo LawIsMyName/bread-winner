@@ -75,6 +75,8 @@ public class UserInterface {
 
         while (ordering) {
 
+            displayOrderItems();
+
             System.out.println("""
 
             =====================================================================
@@ -106,6 +108,36 @@ public class UserInterface {
                 default -> System.out.println("\nInvalid option. Please try again.");
             }
         }
+    }
+
+    private void displayOrderItems() {
+
+        System.out.println("\n========================== CURRENT ORDER ===========================");
+
+        if (order.isEmpty()) {
+            System.out.println("No items added yet.");
+        } else {
+
+            int itemNumber = 1;
+
+            for (Product product : order.getProducts()) {
+
+                if (product instanceof Sandwich sandwich) {
+                    System.out.printf("%d. %d-inch %s Sandwich - $%.2f%n", itemNumber, sandwich.getSize(), sandwich.getBread(), sandwich.getPrice());
+
+                } else if (product instanceof Drink drink) {
+                    System.out.printf("%d. %s %s - $%.2f%n", itemNumber, drink.getSize(), drink.getFlavor(), drink.getPrice());
+
+                } else if (product instanceof Chips chips) {
+                    System.out.printf("%d. %s Chips - $%.2f%n", itemNumber, chips.getType(), chips.getPrice());
+                }
+
+                itemNumber++;
+            }
+        }
+
+        System.out.printf("%nCurrent total: $%.2f%n", order.getTotal());
+        System.out.println("=====================================================================");
     }
 
     private void addDrink() {
