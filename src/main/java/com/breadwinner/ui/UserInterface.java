@@ -9,9 +9,95 @@ public class UserInterface {
     private final Scanner scanner = new Scanner(System.in);
     private Order order;
 
+    private void displayWelcomeBanner() {
+        System.out.println("""
+            =====================================================================
+                                       WELCOME TO THE
+
+             BBBB  RRRR  EEEEE  AAA  DDDD  W   W III N   N N   N EEEEE RRRR
+             B   B R   R E     A   A D   D W   W  I  NN  N NN  N E     R   R
+             BBBB  RRRR  EEEE  AAAAA D   D W W W  I  N N N N N N EEEE  RRRR
+             B   B R  R  E     A   A D   D WW WW  I  N  NN N  NN E     R  R
+             BBBB  R   R EEEEE A   A DDDD  W   W III N   N N   N EEEEE R   R
+
+            =====================================================================
+                              GREATNESS BETWEEN TWO SLICES
+            =====================================================================
+
+                               SANDWICHES | DRINKS | CHIPS
+
+                                       SYSTEM READY
+            """);
+
+        System.out.print("                Press Enter to start your shift...");
+        scanner.nextLine();
+    }
+
     public void runHomeScreen() {
+
+        boolean running = true;
+
+        while (running) {
+
+            System.out.println("""
+
+                =====================================================================
+                                             BREADWINNER
+                                             HOME SCREEN
+                =====================================================================
+
+                                         [1] New Order
+                                         [0] Exit
+
+                =====================================================================
+                """);
+
+            int choice = promptForInt("Select an option: ");
+
+            switch (choice) {
+                case 1 -> runOrderScreen();
+                case 0 -> {
+                    System.out.println("\nThank you for visiting Breadwinner!");
+                    running = false;
+                }
+                default -> System.out.println("\nInvalid option. Please try again.");
+            }
+        }
+    }
+
+    private void runOrderScreen() {
 
     }
 
+    // --------------------------------------------------- input helpers
+
+    private String promptForString(String prompt) {
+
+        while (true) {
+
+            System.out.print(prompt);
+            String input = scanner.nextLine().trim();
+
+            if (!input.isBlank()) {
+                return input;
+            }
+
+            System.out.println("Input cannot be empty.");
+        }
+    }
+
+    private int promptForInt(String prompt) {
+
+        while (true) {
+
+            System.out.print(prompt);
+
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
+    }
 }
 
