@@ -20,6 +20,10 @@ public class Drink implements Product {
         return size;
     }
 
+    public String getFlavor() {
+        return flavor;
+    }
+
     @Override
     public BigDecimal getPrice() {
         return switch (size.toLowerCase()) {
