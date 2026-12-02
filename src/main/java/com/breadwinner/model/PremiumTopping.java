@@ -6,21 +6,21 @@ public class PremiumTopping extends Topping {
 
     private final String type;
 
-    private static final BigDecimal MEAT_4 = new BigDecimal("1.00");
-    private static final BigDecimal MEAT_8 = new BigDecimal("2.00");
-    private static final BigDecimal MEAT_12 = new BigDecimal("3.00");
+    private static final BigDecimal SMALL_MEAT_PRICE = new BigDecimal("1.00");
+    private static final BigDecimal MEDIUM_MEAT_PRICE = new BigDecimal("2.00");
+    private static final BigDecimal LARGE_MEAT_PRICE = new BigDecimal("3.00");
 
-    private static final BigDecimal EXTRA_MEAT_4 = new BigDecimal("0.50");
-    private static final BigDecimal EXTRA_MEAT_8 = new BigDecimal("1.00");
-    private static final BigDecimal EXTRA_MEAT_12 = new BigDecimal("1.50");
+    private static final BigDecimal SMALL_EXTRA_MEAT_PRICE = new BigDecimal("0.50");
+    private static final BigDecimal MEDIUM_EXTRA_MEAT_PRICE = new BigDecimal("1.00");
+    private static final BigDecimal LARGE_EXTRA_MEAT_PRICE = new BigDecimal("1.50");
 
-    private static final BigDecimal CHEESE_4 = new BigDecimal("0.75");
-    private static final BigDecimal CHEESE_8 = new BigDecimal("1.50");
-    private static final BigDecimal CHEESE_12 = new BigDecimal("2.25");
+    private static final BigDecimal SMALL_CHEESE_PRICE = new BigDecimal("0.75");
+    private static final BigDecimal MEDIUM_CHEESE_PRICE = new BigDecimal("1.50");
+    private static final BigDecimal LARGE_CHEESE_PRICE = new BigDecimal("2.25");
 
-    private static final BigDecimal EXTRA_CHEESE_4 = new BigDecimal("0.30");
-    private static final BigDecimal EXTRA_CHEESE_8 = new BigDecimal("0.60");
-    private static final BigDecimal EXTRA_CHEESE_12 = new BigDecimal("0.90");
+    private static final BigDecimal SMALL_EXTRA_CHEESE_PRICE = new BigDecimal("0.30");
+    private static final BigDecimal MEDIUM_EXTRA_CHEESE_PRICE = new BigDecimal("0.60");
+    private static final BigDecimal LARGE_EXTRA_CHEESE_PRICE = new BigDecimal("0.90");
 
     public PremiumTopping(String name, boolean extra, String type) {
         super(name, extra);
@@ -46,21 +46,19 @@ public class PremiumTopping extends Topping {
     }
 
     private BigDecimal getMeatPrice(int size) {
-
         return switch (size) {
-            case 4 -> isExtra() ? MEAT_4.add(EXTRA_MEAT_4) : MEAT_4;
-            case 8 -> isExtra() ? MEAT_8.add(EXTRA_MEAT_8) : MEAT_8;
-            case 12 -> isExtra() ? MEAT_12.add(EXTRA_MEAT_12) : MEAT_12;
+            case 4 -> isExtra() ? SMALL_MEAT_PRICE.add(SMALL_EXTRA_MEAT_PRICE) : SMALL_MEAT_PRICE;
+            case 8 -> isExtra() ? MEDIUM_MEAT_PRICE.add(MEDIUM_EXTRA_MEAT_PRICE) : MEDIUM_MEAT_PRICE;
+            case 12 -> isExtra() ? LARGE_MEAT_PRICE.add(LARGE_EXTRA_MEAT_PRICE) : LARGE_MEAT_PRICE;
             default -> BigDecimal.ZERO;
         };
     }
 
     private BigDecimal getCheesePrice(int size) {
-
         return switch (size) {
-            case 4 -> isExtra() ? CHEESE_4.add(EXTRA_CHEESE_4) : CHEESE_4;
-            case 8 -> isExtra() ? CHEESE_8.add(EXTRA_CHEESE_8) : CHEESE_8;
-            case 12 -> isExtra() ? CHEESE_12.add(EXTRA_CHEESE_12) : CHEESE_12;
+            case 4 -> isExtra() ? SMALL_CHEESE_PRICE.add(SMALL_EXTRA_CHEESE_PRICE) : SMALL_CHEESE_PRICE;
+            case 8 -> isExtra() ? MEDIUM_CHEESE_PRICE.add(MEDIUM_EXTRA_CHEESE_PRICE) : MEDIUM_CHEESE_PRICE;
+            case 12 -> isExtra() ? LARGE_CHEESE_PRICE.add(LARGE_EXTRA_CHEESE_PRICE) : LARGE_CHEESE_PRICE;
             default -> BigDecimal.ZERO;
         };
     }
