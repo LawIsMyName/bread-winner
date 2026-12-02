@@ -33,4 +33,9 @@ public class Drink implements Product {
             default -> BigDecimal.ZERO;
         };
     }
+
+    @Override
+    public String getDescription() {
+        return size + " " + flavor;
+    }
 }
