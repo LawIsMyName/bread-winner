@@ -353,6 +353,43 @@ public class UserInterface {
         }
     }
 
+    private void selectSides(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                       SELECT FREE SIDES
+            =====================================================================
+
+                                     [1] Au Jus
+                                     [2] Sauce
+
+                                     [0] Done
+
+            =====================================================================
+            """);
+
+            int choice = promptForChoice("Select side: ", 0, 2);
+
+            if (choice == 0) {
+                return;
+            }
+
+            String side = switch (choice) {
+                case 1 -> "Au Jus";
+                case 2 -> "Sauce";
+                default -> "";
+            };
+
+            sandwich.addTopping(new RegularTopping(side));
+
+            System.out.println("\n" + side + " added successfully!");
+        }
+    }
+
     private void addDrink() {
 
         System.out.println("""
