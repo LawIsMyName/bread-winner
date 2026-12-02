@@ -244,25 +244,43 @@ public class UserInterface {
     private void addChips() {
 
         System.out.println("""
+            =====================================================================
+                                  BREADWINNER
+                                    ADD CHIPS
+            =====================================================================
 
-        =====================================================================
-                                     BREADWINNER
-                                      ADD CHIPS
-        =====================================================================
+            [1] Original
+            [2] BBQ
+            [3] Sour Cream & Onion
+            [4] Salt & Vinegar
+            [5] Cheddar
 
-                                 All chips - $1.50
+            [0] Cancel
 
-        =====================================================================
-        """);
+            =====================================================================
+            """);
 
-        String type = promptForString("Enter chip type: ");
+        int choice = promptForChoice("Select chip type: ", 0, 5);
+
+        if (choice == 0) {
+            return;
+        }
+
+        String type = switch (choice) {
+            case 1 -> "Original";
+            case 2 -> "BBQ";
+            case 3 -> "Sour Cream & Onion";
+            case 4 -> "Salt & Vinegar";
+            case 5 -> "Cheddar";
+            default -> "";
+        };
 
         Chips chips = new Chips(type);
         order.addProduct(chips);
 
-        System.out.println("\nChips added successfully!");
-        System.out.println("Price: $" + chips.getPrice());
+        System.out.println(chips.getDescription() + " added to order.");
     }
+
 
     // --------------------------------------------------- input helpers
 
