@@ -390,6 +390,51 @@ public class UserInterface {
         }
     }
 
+    private void selectSauces(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                         SELECT SAUCES
+            =====================================================================
+
+                                     [1] Mayo
+                                     [2] Mustard
+                                     [3] Ketchup
+                                     [4] Italian
+                                     [5] Thousand Island
+                                     [6] Vinaigrette
+
+                                     [0] Done
+
+            =====================================================================
+            """);
+
+            int choice = promptForChoice("Select sauce: ", 0, 6);
+
+            if (choice == 0) {
+                return;
+            }
+
+            String sauce = switch (choice) {
+                case 1 -> "Mayo";
+                case 2 -> "Mustard";
+                case 3 -> "Ketchup";
+                case 4 -> "Italian";
+                case 5 -> "Thousand Island";
+                case 6 -> "Vinaigrette";
+                default -> "";
+            };
+
+            sandwich.addTopping(new RegularTopping(sauce));
+
+            System.out.println("\n" + sauce + " added successfully!");
+        }
+    }
+
     private void addDrink() {
 
         System.out.println("""
