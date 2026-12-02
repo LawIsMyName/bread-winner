@@ -199,15 +199,16 @@ public class UserInterface {
 
         selectMeats(sandwich);
         selectCheeses(sandwich);
+        selectRegularToppings(sandwich);
+        selectSauces(sandwich);
+        selectSides(sandwich);
 
+        sandwich.setToasted(selectToasted());
 
-        // TODO: Select meats
-        // TODO: Select cheeses
-        // TODO: Select regular toppings
-        // TODO: Select sauces
-        // TODO: Select sides
-        // TODO: Ask if toasted
-        // TODO: Add sandwich to order
+        order.addProduct(sandwich);
+
+        System.out.println("\nSandwich added successfully!");
+        System.out.printf("Price: $%.2f%n", sandwich.getPrice());
     }
 
     private void selectMeats(Sandwich sandwich) {
