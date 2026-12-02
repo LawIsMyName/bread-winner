@@ -20,5 +20,10 @@ public class Chips implements Product {
     public BigDecimal getPrice() {
         return PRICE;
     }
+
+    @Override
+    public String getDescription() {
+        return type + " Chips";
+    }
 }
 
