@@ -39,27 +39,29 @@ public class Order {
             summary.append(String.format("%s - $%.2f%n", product.getDescription(), product.getPrice()));
 
             if (product instanceof Sandwich sandwich) {
-
-                summary.append("  Toasted: ").append(sandwich.isToasted() ? "Yes" : "No").append("\n");
-
-                for (Topping topping : sandwich.getToppings()) {
-
-                    String name = topping.getName();
-
-                    if (topping.isExtra()) {
-                        name += " (Extra)";
-                    }
-
-                    summary.append(String.format("  - %s: $%.2f%n", name, topping.getPrice(sandwich.getSize())));
-                }
+                appendSandwichDetails(summary, sandwich);
             }
 
             summary.append("\n");
         }
 
-        summary.append(String.format("Order total: $%.2f%n", getTotal()));
-
         return summary.toString();
+    }
+
+    private void appendSandwichDetails(StringBuilder summary, Sandwich sandwich) {
+
+        summary.append("  Toasted: ").append(sandwich.isToasted() ? "Yes" : "No").append("\n");
+
+        for (Topping topping : sandwich.getToppings()) {
+
+            String name = topping.getName();
+
+            if (topping.isExtra()) {
+                name += " (Extra)";
+            }
+
+            summary.append(String.format("  - %s: $%.2f%n", name, topping.getPrice(sandwich.getSize())));
+        }
     }
 
     public boolean isEmpty() {
