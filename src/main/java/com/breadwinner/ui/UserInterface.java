@@ -380,7 +380,7 @@ public class UserInterface {
                     sandwich.addTopping(new RegularTopping("Au Jus"));
                     System.out.println("\nAu Jus added successfully!");
                 }
-                case 2 -> selectSauces(sandwich, false);
+                case 2 -> selectSauces(sandwich, true);
                 case 0 -> {
                     return;
                 }
