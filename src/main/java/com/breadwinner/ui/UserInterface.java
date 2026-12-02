@@ -3,6 +3,7 @@ package com.breadwinner.ui;
 import com.breadwinner.model.Order;
 import com.breadwinner.model.*;
 import java.util.Scanner;
+import com.breadwinner.data.ReceiptWriter;
 
 public class UserInterface {
 
@@ -580,6 +581,60 @@ public class UserInterface {
         order.addProduct(chips);
 
         System.out.println(chips.getDescription() + " added to order.");
+    }
+
+    private boolean checkout() {
+
+        if (order.isEmpty()) {
+            System.out.println("\nCannot checkout with an empty order.");
+            return false;
+        }
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                    CHECKOUT SCREEN
+        =====================================================================
+        """);
+
+        System.out.println(order.getOrderSummary());
+
+        System.out.println("""
+        =====================================================================
+
+                                 [1] Confirm Order
+                                 [0] Cancel Order
+
+        =====================================================================
+        """);
+
+        int choice = promptForChoice("Select an option: ", 0, 1);
+
+        switch (choice) {
+            case 1 -> {
+
+                ReceiptWriter receiptWriter = new ReceiptWriter();
+
+                if (receiptWriter.saveReceipt(order)) {
+                    System.out.println("\nThank you for your order!");
+                    order = null;
+                    return true;
+                }
+
+                return false;
+            }
+
+            case 0 -> {
+                order = null;
+                System.out.println("\nOrder canceled.");
+                return true;
+            }
+
+            default -> {
+                return false;
+            }
+        }
     }
 
     // --------------------------------------------------- input helpers
