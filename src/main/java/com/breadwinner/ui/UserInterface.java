@@ -12,12 +12,14 @@ import com.breadwinner.model.WinnersBLT;
 import com.breadwinner.model.WinnersPhilly;
 import com.breadwinner.model.Topping;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 public class UserInterface {
 
     private final Scanner scanner = new Scanner(System.in);
     private Order order;
+    private BigDecimal sessionSales = BigDecimal.ZERO;
 
     private void displayWelcomeBanner() {
 
@@ -73,6 +75,7 @@ public class UserInterface {
                     =====================================================================
                     """);
 
+            System.out.printf("Sales this session: $%.2f%n%n", sessionSales);
             int choice = promptForInt("Select an option: ");
 
             switch (choice) {
@@ -150,6 +153,7 @@ public class UserInterface {
         }
 
         System.out.printf("%nCurrent total: $%.2f%n", order.getTotal());
+        System.out.printf("Sales this session: $%.2f%n", sessionSales);
         System.out.println("=====================================================================");
     }
 
@@ -800,6 +804,9 @@ public class UserInterface {
                 ReceiptWriter receiptWriter = new ReceiptWriter();
 
                 if (receiptWriter.saveReceipt(order)) {
+
+                    sessionSales = sessionSales.add(order.getTotal());
+
                     System.out.println("\nThank you for your order!");
                     order = null;
                     return true;
