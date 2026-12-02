@@ -30,6 +30,38 @@ public class Order {
         return total;
     }
 
+    public String getOrderSummary() {
+
+        StringBuilder summary = new StringBuilder();
+
+        for (Product product : products) {
+
+            summary.append(String.format("%s - $%.2f%n", product.getDescription(), product.getPrice()));
+
+            if (product instanceof Sandwich sandwich) {
+
+                summary.append("  Toasted: ").append(sandwich.isToasted() ? "Yes" : "No").append("\n");
+
+                for (Topping topping : sandwich.getToppings()) {
+
+                    String name = topping.getName();
+
+                    if (topping.isExtra()) {
+                        name += " (Extra)";
+                    }
+
+                    summary.append(String.format("  - %s: $%.2f%n", name, topping.getPrice(sandwich.getSize())));
+                }
+            }
+
+            summary.append("\n");
+        }
+
+        summary.append(String.format("Order total: $%.2f%n", getTotal()));
+
+        return summary.toString();
+    }
+
     public boolean isEmpty() {
         return products.isEmpty();
     }
