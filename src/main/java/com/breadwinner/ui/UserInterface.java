@@ -268,6 +268,121 @@ public class UserInterface {
         if (sandwich == null) {
             return;
         }
+
+        customizeSignatureSandwich(sandwich);
+    }
+
+    private void customizeSignatureSandwich(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+                ====================================================================================================
+                                                       BREADWINNER
+                                                 CUSTOMIZE SIGNATURE SANDWICH
+                ====================================================================================================
+                """);
+
+            System.out.println(sandwich.getDescription());
+            System.out.println("Toasted: " + (sandwich.isToasted() ? "Yes" : "No"));
+
+            System.out.println("\nCurrent toppings:");
+
+            for (Topping topping : sandwich.getToppings()) {
+                String name = topping.getName();
+
+                if (topping.isExtra()) {
+                    name += " (Extra)";
+                }
+
+                System.out.printf("  - %-25s $%.2f%n", name, topping.getPrice(sandwich.getSize()));
+            }
+
+            System.out.printf("%nCurrent price: $%.2f%n", sandwich.getPrice());
+
+            System.out.println("""
+
+                ====================================================================================================
+
+                                              [1] Add Meats
+                                              [2] Add Cheeses
+                                              [3] Add Regular Toppings
+                                              [4] Add Sauces
+                                              [5] Add Sides
+                                              [6] Remove Topping
+                                              [7] Change Toasted Option
+                                              [8] Confirm Sandwich
+
+                                              [0] Cancel Sandwich
+
+                ====================================================================================================
+                """);
+
+            int choice = promptForChoice("Select an option: ", 0, 8);
+
+            switch (choice) {
+                case 1 -> selectMeats(sandwich);
+                case 2 -> selectCheeses(sandwich);
+                case 3 -> selectRegularToppings(sandwich);
+                case 4 -> selectSauces(sandwich, false);
+                case 5 -> selectSides(sandwich);
+                case 6 -> removeSandwichTopping(sandwich);
+                case 7 -> sandwich.setToasted(selectToasted());
+                case 8 -> {
+                    order.addProduct(sandwich);
+                    System.out.println("\nSignature sandwich added successfully!");
+                    System.out.printf("Price: $%.2f%n", sandwich.getPrice());
+                    return;
+                }
+                case 0 -> {
+                    System.out.println("\nSignature sandwich canceled.");
+                    return;
+                }
+            }
+        }
+    }
+
+    private void removeSandwichTopping(Sandwich sandwich) {
+
+        if (sandwich.getToppings().isEmpty()) {
+            System.out.println("\nThere are no toppings to remove.");
+            return;
+        }
+
+        System.out.println("""
+
+            ====================================================================================================
+                                                   BREADWINNER
+                                                 REMOVE TOPPING
+            ====================================================================================================
+            """);
+
+        for (int i = 0; i < sandwich.getToppings().size(); i++) {
+
+            Topping topping = sandwich.getToppings().get(i);
+            String name = topping.getName();
+
+            if (topping.isExtra()) {
+                name += " (Extra)";
+            }
+
+            System.out.printf("[%d] %s%n", i + 1, name);
+        }
+
+        System.out.println("\n[0] Cancel");
+
+        int choice = promptForChoice("Select topping to remove: ", 0, sandwich.getToppings().size());
+
+        if (choice == 0) {
+            return;
+        }
+
+        Topping topping = sandwich.getToppings().get(choice - 1);
+
+        sandwich.removeTopping(topping);
+
+        System.out.println("\n" + topping.getName() + " removed successfully!");
     }
 
     private void selectMeats(Sandwich sandwich) {
