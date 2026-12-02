@@ -483,13 +483,49 @@ public class UserInterface {
             default -> "";
         };
 
-        String flavor = promptForString("Enter drink flavor: ");
+        String flavor = selectDrinkFlavor();
 
         Drink drink = new Drink(size, flavor);
         order.addProduct(drink);
 
         System.out.println("\nDrink added successfully!");
         System.out.println("Price: $" + drink.getPrice());
+    }
+
+    private String selectDrinkFlavor() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                  SELECT DRINK FLAVOR
+        =====================================================================
+
+                                 [1] Coca-Cola
+                                 [2] Diet Coke
+                                 [3] Sprite
+                                 [4] Dr Pepper
+                                 [5] Fanta
+                                 [6] 7UP
+                                 [7] Root Beer
+                                 [8] Lemonade
+
+        =====================================================================
+        """);
+
+        int choice = promptForChoice("Select drink flavor: ", 1, 8);
+
+        return switch (choice) {
+            case 1 -> "Coca-Cola";
+            case 2 -> "Diet Coke";
+            case 3 -> "Sprite";
+            case 4 -> "Dr Pepper";
+            case 5 -> "Fanta";
+            case 6 -> "7UP";
+            case 7 -> "Root Beer";
+            case 8 -> "Lemonade";
+            default -> "";
+        };
     }
 
     private void addChips() {
