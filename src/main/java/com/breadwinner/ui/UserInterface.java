@@ -382,8 +382,12 @@ public class UserInterface {
 
              switch (choice) {
                 case 1 -> {
-                    sandwich.addTopping(new RegularTopping("Au Jus"));
-                    System.out.println("\nAu Jus added successfully!");
+                    if (sandwich.hasTopping("Au Jus")) {
+                        System.out.println("\nAu Jus has already been added.");
+                    } else {
+                        sandwich.addTopping(new RegularTopping("Au Jus"));
+                        System.out.println("\nAu Jus added successfully!");
+                    }
                 }
                 case 2 -> selectSauces(sandwich, true);
                 case 0 -> {
