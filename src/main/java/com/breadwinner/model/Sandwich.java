@@ -52,7 +52,9 @@ public class Sandwich  implements Product {
     }
 
     public void addTopping(Topping topping) {
-        toppings.add(topping);
+        if (!hasTopping(topping.getName())) {
+            toppings.add(topping);
+        }
     }
 
     public void removeTopping(Topping topping) {
