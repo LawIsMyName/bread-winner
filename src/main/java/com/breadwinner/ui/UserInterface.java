@@ -200,7 +200,7 @@ public class UserInterface {
         selectMeats(sandwich);
         selectCheeses(sandwich);
         selectRegularToppings(sandwich);
-        selectSauces(sandwich);
+        selectSauces(sandwich, false);
         selectSides(sandwich);
 
         sandwich.setToasted(selectToasted());
@@ -366,7 +366,7 @@ public class UserInterface {
             =====================================================================
 
                                      [1] Au Jus
-                                     [2] Sauce
+                                     [2] Sauce on the side
 
                                      [0] Done
 
@@ -375,23 +375,21 @@ public class UserInterface {
 
             int choice = promptForChoice("Select side: ", 0, 2);
 
-            if (choice == 0) {
-                return;
-            }
-
-            String side = switch (choice) {
-                case 1 -> "Au Jus";
-                case 2 -> "Sauce";
-                default -> "";
+             switch (choice) {
+                case 1 -> {
+                    sandwich.addTopping(new RegularTopping("Au Jus"));
+                    System.out.println("\nAu Jus added successfully!");
+                }
+                case 2 -> selectSauces(sandwich, false);
+                case 0 -> {
+                    return;
+                }
             };
 
-            sandwich.addTopping(new RegularTopping(side));
-
-            System.out.println("\n" + side + " added successfully!");
         }
     }
 
-    private void selectSauces(Sandwich sandwich) {
+    private void selectSauces(Sandwich sandwich, boolean onTheSide) {
 
         while (true) {
 
@@ -429,6 +427,10 @@ public class UserInterface {
                 case 6 -> "Vinaigrette";
                 default -> "";
             };
+
+            if (onTheSide) {
+                sauce += " (On the Side)";
+            }
 
             sandwich.addTopping(new RegularTopping(sauce));
 
