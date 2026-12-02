@@ -375,6 +375,11 @@ public class UserInterface {
                 default -> "";
             };
 
+            if (sandwich.hasTopping(topping)) {
+                System.out.println("\n" + topping + " has already been added.");
+                continue;
+            }
+
             sandwich.addTopping(new RegularTopping(topping));
 
             System.out.println("\n" + topping + " added successfully!");
