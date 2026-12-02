@@ -17,7 +17,7 @@ public class Sandwich  implements Product {
     public Sandwich(String bread, int size) {
         this.bread = bread;
         this.size = size;
-        this.toasted = fasle;
+        this.toasted = false;
         this.toppings = new ArrayList<>();
     }
 
