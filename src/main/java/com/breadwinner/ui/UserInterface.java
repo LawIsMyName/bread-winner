@@ -1,11 +1,15 @@
 package com.breadwinner.ui;
 
+import com.breadwinner.data.ReceiptWriter;
+import com.breadwinner.model.Chips;
+import com.breadwinner.model.Drink;
 import com.breadwinner.model.Order;
-import com.breadwinner.model.*;
+import com.breadwinner.model.PremiumTopping;
+import com.breadwinner.model.Product;
+import com.breadwinner.model.RegularTopping;
+import com.breadwinner.model.Sandwich;
 
 import java.util.Scanner;
-
-import com.breadwinner.data.ReceiptWriter;
 
 public class UserInterface {
 
