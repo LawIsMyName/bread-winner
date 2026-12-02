@@ -118,21 +118,9 @@ public class UserInterface {
             System.out.println("No items added yet.");
         } else {
 
-            int itemNumber = 1;
-
             for (Product product : order.getProducts()) {
+                System.out.printf("%s - $%.2f%n", product.getDescription(), product.getPrice());
 
-                if (product instanceof Sandwich sandwich) {
-                    System.out.printf("%d. %d-inch %s Sandwich - $%.2f%n", itemNumber, sandwich.getSize(), sandwich.getBread(), sandwich.getPrice());
-
-                } else if (product instanceof Drink drink) {
-                    System.out.printf("%d. %s %s - $%.2f%n", itemNumber, drink.getSize(), drink.getFlavor(), drink.getPrice());
-
-                } else if (product instanceof Chips chips) {
-                    System.out.printf("%d. %s Chips - $%.2f%n", itemNumber, chips.getType(), chips.getPrice());
-                }
-
-                itemNumber++;
             }
         }
 
