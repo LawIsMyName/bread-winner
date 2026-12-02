@@ -195,8 +195,11 @@ public class UserInterface {
         String bread = selectBread();
         int size = selectSandwichSize();
 
-        System.out.println("Selected bread: " + bread);
-        System.out.println("Selected size: " + size + " inch");
+        Sandwich sandwich = new Sandwich(bread, size, false);
+
+        selectMeats(sandwich);
+        selectCheeses(sandwich);
+
 
         // TODO: Select meats
         // TODO: Select cheeses
@@ -205,6 +208,50 @@ public class UserInterface {
         // TODO: Select sides
         // TODO: Ask if toasted
         // TODO: Add sandwich to order
+    }
+
+    private void selectCheeses(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                        SELECT CHEESES
+            =====================================================================
+
+                                     [1] American
+                                     [2] Provolone
+                                     [3] Cheddar
+                                     [4] Swiss
+
+                                     [0] Done
+
+            =====================================================================
+            """);
+
+            int choice = promptForChoice("Select cheese: ", 0, 4);
+
+            if (choice == 0) {
+                return;
+            }
+
+            String cheese = switch (choice) {
+                case 1 -> "American";
+                case 2 -> "Provolone";
+                case 3 -> "Cheddar";
+                case 4 -> "Swiss";
+                default -> "";
+            };
+
+            boolean extra = promptForYesNo("Extra " + cheese + "? (Y/N): ");
+
+            PremiumTopping topping = new PremiumTopping(cheese, extra, "Cheese");
+            sandwich.addTopping(topping);
+
+            System.out.println("\n" + cheese + " added successfully!");
+        }
     }
 
     private void addDrink() {
