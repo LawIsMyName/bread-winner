@@ -8,6 +8,9 @@ import com.breadwinner.model.PremiumTopping;
 import com.breadwinner.model.Product;
 import com.breadwinner.model.RegularTopping;
 import com.breadwinner.model.Sandwich;
+import com.breadwinner.model.WinnersBLT;
+import com.breadwinner.model.WinnersPhilly;
+import com.breadwinner.model.Topping;
 
 import java.util.Scanner;
 
@@ -104,6 +107,7 @@ public class UserInterface {
                                              [2] Add Drink
                                              [3] Add Chips
                                              [4] Checkout
+                                             [5] Signature Sandwiches
                                              [0] Cancel Order
                     
                     =====================================================================
@@ -120,6 +124,7 @@ public class UserInterface {
                         ordering = false;
                     }
                 }
+                case 5 -> addSignatureSandwich();
                 case 0 -> {
                     order = null;
                     System.out.println("\nOrder canceled.");
@@ -229,6 +234,40 @@ public class UserInterface {
 
         System.out.println("\nSandwich added successfully!");
         System.out.printf("Price: $%.2f%n", sandwich.getPrice());
+    }
+
+    private void addSignatureSandwich() {
+
+        System.out.println("""
+                
+                ====================================================================================================
+                                                       BREADWINNER
+                                                  SIGNATURE SANDWICHES
+                ====================================================================================================
+                
+                                              [1] Winner's BLT - $9.00
+                                              [2] Winner's Philly - $10.50
+                
+                                              [0] Cancel
+                
+                ====================================================================================================
+                """);
+
+        int choice = promptForChoice("Select signature sandwich: ", 0, 2);
+
+        if (choice == 0) {
+            return;
+        }
+
+        Sandwich sandwich = switch (choice) {
+            case 1 -> new WinnersBLT();
+            case 2 -> new WinnersPhilly();
+            default -> null;
+        };
+
+        if (sandwich == null) {
+            return;
+        }
     }
 
     private void selectMeats(Sandwich sandwich) {
