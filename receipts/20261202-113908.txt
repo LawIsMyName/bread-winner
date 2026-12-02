@@ -1,0 +1,28 @@
+=====================================================================
+                             BREADWINNER
+                          CUSTOMER RECEIPT
+=====================================================================
+
+Date: 12/02/2026 11:39:08
+
+12" Sandwich on White - $16.75
+  Toasted: Yes
+  - Ham: $3.00
+  - Salami: $3.00
+  - Provolone: $2.25
+  - Lettuce: $0.00
+  - Onions: $0.00
+  - Mayo: $0.00
+  - Mustard: $0.00
+  - Vinaigrette (On the Side): $0.00
+
+Large Root Beer - $3.00
+
+BBQ Chips - $1.50
+
+Order total: $21.25
+
+=====================================================================
+                  THANK YOU FOR YOUR ORDER!
+                   GREATNESS BETWEEN TWO SLICES
+=====================================================================
