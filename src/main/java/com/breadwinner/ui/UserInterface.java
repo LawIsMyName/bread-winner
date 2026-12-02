@@ -304,6 +304,11 @@ public class UserInterface {
                 default -> "";
             };
 
+            if (sandwich.hasTopping(cheese)) {
+                System.out.println("\n" + cheese + " has already been added.");
+                continue;
+            }
+
             boolean extra = promptForYesNo("Extra " + cheese + "? (Y/N): ");
 
             PremiumTopping topping = new PremiumTopping(cheese, extra, "Cheese");

@@ -48,7 +48,6 @@ public class Sandwich  implements Product {
                 return true;
             }
         }
-
         return false;
     }
 
