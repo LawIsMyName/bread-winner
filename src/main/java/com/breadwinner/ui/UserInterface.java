@@ -45,7 +45,6 @@ public class UserInterface {
         scanner.nextLine();
     }
 
-
     public void runHomeScreen() {
 
         displayWelcomeBanner();

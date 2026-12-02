@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Order {
 
-    private ArrayList<Product> products;
+    private final  ArrayList<Product> products;
 
     public Order() {
         this.products = new ArrayList<>();

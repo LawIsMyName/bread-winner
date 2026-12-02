@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class Chips implements Product {
 
-    private String type;
+    private final String type;
 
     private static final BigDecimal PRICE = new BigDecimal("1.50");
 

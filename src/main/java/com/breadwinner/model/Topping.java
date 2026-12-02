@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 public abstract class Topping {
 
 
-    private String name;
-    private boolean extra;
+    private final String name;
+    private final boolean extra;
 
     public Topping(String name, boolean extra) {
         this.name = name;

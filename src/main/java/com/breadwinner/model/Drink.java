@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 
 public class Drink implements Product {
 
-    private String size;
-    private String flavor;
+    private final String size;
+    private final String flavor;
 
     private static final BigDecimal SMALL_PRICE = new BigDecimal("2.00");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("2.50");

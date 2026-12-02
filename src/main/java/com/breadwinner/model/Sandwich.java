@@ -5,10 +5,10 @@ import java.util.ArrayList;
 
 public class Sandwich  implements Product {
 
-    private String bread;
-    private int size;
+    private final String bread;
+    private final int size;
     private boolean toasted;
-    private ArrayList<Topping> toppings;
+    private final  ArrayList<Topping> toppings;
 
     private static final BigDecimal SMALL_PRICE = new BigDecimal("5.50");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("7.00");
