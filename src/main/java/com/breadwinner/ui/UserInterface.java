@@ -2,7 +2,9 @@ package com.breadwinner.ui;
 
 import com.breadwinner.model.Order;
 import com.breadwinner.model.*;
+
 import java.util.Scanner;
+
 import com.breadwinner.data.ReceiptWriter;
 
 public class UserInterface {
@@ -11,28 +13,38 @@ public class UserInterface {
     private Order order;
 
     private void displayWelcomeBanner() {
+
+        String purple = "\u001B[95m";
+        String reset = "\u001B[0m";
+
         System.out.println("""
-            =====================================================================
-                                       WELCOME TO THE
+                =================================================================================
+                                                  WELCOME TO
+                """);
 
-             BBBB  RRRR  EEEEE  AAA  DDDD  W   W III N   N N   N EEEEE RRRR
-             B   B R   R E     A   A D   D W   W  I  NN  N NN  N E     R   R
-             BBBB  RRRR  EEEE  AAAAA D   D W W W  I  N N N N N N EEEE  RRRR
-             B   B R  R  E     A   A D   D WW WW  I  N  NN N  NN E     R  R
-             BBBB  R   R EEEEE A   A DDDD  W   W III N   N N   N EEEEE R   R
+        System.out.println(purple + """
+                  ██████╗ ██████╗ ███████╗ █████╗ ██████╗ ██╗    ██╗██╗███╗   ██╗███╗   ██╗███████╗██████╗
+                  ██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔══██╗██║    ██║██║████╗  ██║████╗  ██║██╔════╝██╔══██╗
+                  ██████╔╝██████╔╝█████╗  ███████║██║  ██║██║ █╗ ██║██║██╔██╗ ██║██╔██╗ ██║█████╗  ██████╔╝
+                  ██╔══██╗██╔══██╗██╔══╝  ██╔══██║██║  ██║██║███╗██║██║██║╚██╗██║██║╚██╗██║██╔══╝  ██╔══██╗
+                  ██████╔╝██║  ██║███████╗██║  ██║██████╔╝╚███╔███╔╝██║██║ ╚████║██║ ╚████║███████╗██║  ██║
+                  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝  ╚══╝╚══╝ ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝
+                """ + reset);
 
-            =====================================================================
-                              GREATNESS BETWEEN TWO SLICES
-            =====================================================================
+        System.out.println("""
+                =================================================================================
+                                           GREATNESS BETWEEN TWO SLICES
+                =================================================================================
+                
+                                            SANDWICHES | DRINKS | CHIPS
+                
+                                                    SYSTEM READY
+                """);
 
-                               SANDWICHES | DRINKS | CHIPS
-
-                                       SYSTEM READY
-            """);
-
-        System.out.print("                Press Enter to start your shift...");
+        System.out.print("                            Press Enter to start your shift...");
         scanner.nextLine();
     }
+
 
     public void runHomeScreen() {
 
@@ -43,17 +55,17 @@ public class UserInterface {
         while (running) {
 
             System.out.println("""
-
-                =====================================================================
-                                             BREADWINNER
-                                             HOME SCREEN
-                =====================================================================
-
-                                         [1] New Order
-                                         [0] Exit
-
-                =====================================================================
-                """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                 HOME SCREEN
+                    =====================================================================
+                    
+                                             [1] New Order
+                                             [0] Exit
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForInt("Select an option: ");
 
@@ -79,20 +91,20 @@ public class UserInterface {
             displayOrderItems();
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                         ORDER SCREEN
-            =====================================================================
-
-                                     [1] Add Sandwich
-                                     [2] Add Drink
-                                     [3] Add Chips
-                                     [4] Checkout
-                                     [0] Cancel Order
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                 ORDER SCREEN
+                    =====================================================================
+                    
+                                             [1] Add Sandwich
+                                             [2] Add Drink
+                                             [3] Add Chips
+                                             [4] Checkout
+                                             [0] Cancel Order
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForInt("Select an option: ");
 
@@ -136,19 +148,19 @@ public class UserInterface {
     private String selectBread() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                     SELECT BREAD
-        =====================================================================
-
-                                 [1] White
-                                 [2] Wheat
-                                 [3] Rye
-                                 [4] Wrap
-
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                             SELECT BREAD
+                =====================================================================
+                
+                                         [1] White
+                                         [2] Wheat
+                                         [3] Rye
+                                         [4] Wrap
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select bread: ", 1, 4);
 
@@ -164,18 +176,18 @@ public class UserInterface {
     private int selectSandwichSize() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                     SELECT SIZE
-        =====================================================================
-
-                                 [1] 4 inch  - $5.50
-                                 [2] 8 inch  - $7.00
-                                 [3] 12 inch - $8.50
-
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                             SELECT SIZE
+                =====================================================================
+                
+                                         [1] 4 inch  - $5.50
+                                         [2] 8 inch  - $7.00
+                                         [3] 12 inch - $8.50
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select sandwich size: ", 1, 3);
 
@@ -190,12 +202,12 @@ public class UserInterface {
     private void addSandwich() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                    ADD SANDWICH
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                            ADD SANDWICH
+                =====================================================================
+                """);
 
         String bread = selectBread();
         int size = selectSandwichSize();
@@ -221,23 +233,23 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                         SELECT MEATS
-            =====================================================================
-
-                                     [1] Steak
-                                     [2] Ham
-                                     [3] Salami
-                                     [4] Roast Beef
-                                     [5] Chicken
-                                     [6] Bacon
-
-                                     [0] Done
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                 SELECT MEATS
+                    =====================================================================
+                    
+                                             [1] Steak
+                                             [2] Ham
+                                             [3] Salami
+                                             [4] Roast Beef
+                                             [5] Chicken
+                                             [6] Bacon
+                    
+                                             [0] Done
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForChoice("Select meat: ", 0, 6);
 
@@ -274,21 +286,21 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                        SELECT CHEESES
-            =====================================================================
-
-                                     [1] American
-                                     [2] Provolone
-                                     [3] Cheddar
-                                     [4] Swiss
-
-                                     [0] Done
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                SELECT CHEESES
+                    =====================================================================
+                    
+                                             [1] American
+                                             [2] Provolone
+                                             [3] Cheddar
+                                             [4] Swiss
+                    
+                                             [0] Done
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForChoice("Select cheese: ", 0, 4);
 
@@ -323,26 +335,26 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                        SELECT TOPPINGS
-            =====================================================================
-
-                                     [1] Lettuce
-                                     [2] Peppers
-                                     [3] Onions
-                                     [4] Tomatoes
-                                     [5] Jalapenos
-                                     [6] Cucumbers
-                                     [7] Pickles
-                                     [8] Guacamole
-                                     [9] Mushrooms
-
-                                     [0] Done
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                SELECT TOPPINGS
+                    =====================================================================
+                    
+                                             [1] Lettuce
+                                             [2] Peppers
+                                             [3] Onions
+                                             [4] Tomatoes
+                                             [5] Jalapenos
+                                             [6] Cucumbers
+                                             [7] Pickles
+                                             [8] Guacamole
+                                             [9] Mushrooms
+                    
+                                             [0] Done
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForChoice("Select topping: ", 0, 9);
 
@@ -374,23 +386,23 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                       SELECT FREE SIDES
-            =====================================================================
-
-                                     [1] Au Jus
-                                     [2] Sauce on the side
-
-                                     [0] Done
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                               SELECT FREE SIDES
+                    =====================================================================
+                    
+                                             [1] Au Jus
+                                             [2] Sauce on the side
+                    
+                                             [0] Done
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForChoice("Select side: ", 0, 2);
 
-             switch (choice) {
+            switch (choice) {
                 case 1 -> {
                     if (sandwich.hasTopping("Au Jus")) {
                         System.out.println("\nAu Jus has already been added.");
@@ -403,7 +415,7 @@ public class UserInterface {
                 case 0 -> {
                     return;
                 }
-            };
+            }
 
         }
     }
@@ -413,23 +425,23 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-            =====================================================================
-                                         BREADWINNER
-                                         SELECT SAUCES
-            =====================================================================
-
-                                     [1] Mayo
-                                     [2] Mustard
-                                     [3] Ketchup
-                                     [4] Italian
-                                     [5] Thousand Island
-                                     [6] Vinaigrette
-
-                                     [0] Done
-
-            =====================================================================
-            """);
+                    
+                    =====================================================================
+                                                 BREADWINNER
+                                                 SELECT SAUCES
+                    =====================================================================
+                    
+                                             [1] Mayo
+                                             [2] Mustard
+                                             [3] Ketchup
+                                             [4] Italian
+                                             [5] Thousand Island
+                                             [6] Vinaigrette
+                    
+                                             [0] Done
+                    
+                    =====================================================================
+                    """);
 
             int choice = promptForChoice("Select sauce: ", 0, 6);
 
@@ -465,19 +477,19 @@ public class UserInterface {
     private boolean selectToasted() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                    TOAST SANDWICH
-        =====================================================================
-
-                         Would you like your sandwich toasted?
-
-                                 [Y] Yes
-                                 [N] No
-
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                            TOAST SANDWICH
+                =====================================================================
+                
+                                 Would you like your sandwich toasted?
+                
+                                         [Y] Yes
+                                         [N] No
+                
+                =====================================================================
+                """);
 
         return promptForYesNo("Select an option: ");
     }
@@ -485,18 +497,18 @@ public class UserInterface {
     private void addDrink() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                      ADD DRINK
-        =====================================================================
-
-                                 [1] Small  - $2.00
-                                 [2] Medium - $2.50
-                                 [3] Large  - $3.00
-
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                              ADD DRINK
+                =====================================================================
+                
+                                         [1] Small  - $2.00
+                                         [2] Medium - $2.50
+                                         [3] Large  - $3.00
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select drink size: ", 1, 3);
 
@@ -519,23 +531,23 @@ public class UserInterface {
     private String selectDrinkFlavor() {
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                  SELECT DRINK FLAVOR
-        =====================================================================
-
-                                 [1] Coca-Cola
-                                 [2] Diet Coke
-                                 [3] Sprite
-                                 [4] Dr Pepper
-                                 [5] Fanta
-                                 [6] 7UP
-                                 [7] Root Beer
-                                 [8] Lemonade
-
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                          SELECT DRINK FLAVOR
+                =====================================================================
+                
+                                         [1] Coca-Cola
+                                         [2] Diet Coke
+                                         [3] Sprite
+                                         [4] Dr Pepper
+                                         [5] Fanta
+                                         [6] 7UP
+                                         [7] Root Beer
+                                         [8] Lemonade
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select drink flavor: ", 1, 8);
 
@@ -555,21 +567,21 @@ public class UserInterface {
     private void addChips() {
 
         System.out.println("""
-            =====================================================================
-                                  BREADWINNER
-                                    ADD CHIPS
-            =====================================================================
-
-            [1] Original
-            [2] BBQ
-            [3] Sour Cream & Onion
-            [4] Salt & Vinegar
-            [5] Cheddar
-
-            [0] Cancel
-
-            =====================================================================
-            """);
+                =====================================================================
+                                      BREADWINNER
+                                        ADD CHIPS
+                =====================================================================
+                
+                [1] Original
+                [2] BBQ
+                [3] Sour Cream & Onion
+                [4] Salt & Vinegar
+                [5] Cheddar
+                
+                [0] Cancel
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select chip type: ", 0, 5);
 
@@ -600,23 +612,23 @@ public class UserInterface {
         }
 
         System.out.println("""
-
-        =====================================================================
-                                     BREADWINNER
-                                    CHECKOUT SCREEN
-        =====================================================================
-        """);
+                
+                =====================================================================
+                                             BREADWINNER
+                                            CHECKOUT SCREEN
+                =====================================================================
+                """);
 
         System.out.println(order.getOrderSummary());
 
         System.out.println("""
-        =====================================================================
-
-                                 [1] Confirm Order
-                                 [0] Cancel Order
-
-        =====================================================================
-        """);
+                =====================================================================
+                
+                                         [1] Confirm Order
+                                         [0] Cancel Order
+                
+                =====================================================================
+                """);
 
         int choice = promptForChoice("Select an option: ", 0, 1);
 
