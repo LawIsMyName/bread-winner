@@ -1,7 +1,7 @@
 
 ![breadwinnerbanner](images/breadwinner-banner.svg)
 
-                      ### Greatness Between Two Slices
+                                                     ### Greatness Between Two Slices
 
 ---
 
