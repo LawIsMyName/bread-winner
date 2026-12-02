@@ -195,7 +195,7 @@ public class UserInterface {
         String bread = selectBread();
         int size = selectSandwichSize();
 
-        Sandwich sandwich = new Sandwich(bread, size, false);
+        Sandwich sandwich = new Sandwich(bread, size);
 
         selectMeats(sandwich);
         selectCheeses(sandwich);
@@ -433,6 +433,26 @@ public class UserInterface {
 
             System.out.println("\n" + sauce + " added successfully!");
         }
+    }
+
+    private boolean selectToasted() {
+
+        System.out.println("""
+
+        =====================================================================
+                                     BREADWINNER
+                                    TOAST SANDWICH
+        =====================================================================
+
+                         Would you like your sandwich toasted?
+
+                                 [Y] Yes
+                                 [N] No
+
+        =====================================================================
+        """);
+
+        return promptForYesNo("Select an option: ");
     }
 
     private void addDrink() {

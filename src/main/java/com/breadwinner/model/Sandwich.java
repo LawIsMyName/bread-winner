@@ -14,11 +14,15 @@ public class Sandwich  implements Product {
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("7.00");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("8.50");
 
-    public Sandwich(String bread, int size, boolean toasted) {
+    public Sandwich(String bread, int size) {
         this.bread = bread;
         this.size = size;
-        this.toasted = toasted;
+        this.toasted = fasle;
         this.toppings = new ArrayList<>();
+    }
+
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
     }
 
     public String getBread() {
