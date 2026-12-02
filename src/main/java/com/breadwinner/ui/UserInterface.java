@@ -437,6 +437,11 @@ public class UserInterface {
                 sauce += " (On the Side)";
             }
 
+            if (sandwich.hasTopping(sauce)) {
+                System.out.println("\n" + sauce + " has already been added.");
+                continue;
+            }
+
             sandwich.addTopping(new RegularTopping(sauce));
 
             System.out.println("\n" + sauce + " added successfully!");
