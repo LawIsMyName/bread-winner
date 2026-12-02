@@ -100,7 +100,11 @@ public class UserInterface {
                 case 1 -> addSandwich();
                 case 2 -> addDrink();
                 case 3 -> addChips();
-                case 4 -> System.out.println("\nTODO: Checkout");
+                case 4 -> {
+                    if (checkout()) {
+                        ordering = false;
+                    }
+                }
                 case 0 -> {
                     order = null;
                     System.out.println("\nOrder canceled.");
