@@ -302,6 +302,57 @@ public class UserInterface {
         }
     }
 
+    private void selectRegularToppings(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                        SELECT TOPPINGS
+            =====================================================================
+
+                                     [1] Lettuce
+                                     [2] Peppers
+                                     [3] Onions
+                                     [4] Tomatoes
+                                     [5] Jalapenos
+                                     [6] Cucumbers
+                                     [7] Pickles
+                                     [8] Guacamole
+                                     [9] Mushrooms
+
+                                     [0] Done
+
+            =====================================================================
+            """);
+
+            int choice = promptForChoice("Select topping: ", 0, 9);
+
+            if (choice == 0) {
+                return;
+            }
+
+            String topping = switch (choice) {
+                case 1 -> "Lettuce";
+                case 2 -> "Peppers";
+                case 3 -> "Onions";
+                case 4 -> "Tomatoes";
+                case 5 -> "Jalapenos";
+                case 6 -> "Cucumbers";
+                case 7 -> "Pickles";
+                case 8 -> "Guacamole";
+                case 9 -> "Mushrooms";
+                default -> "";
+            };
+
+            sandwich.addTopping(new RegularTopping(topping));
+
+            System.out.println("\n" + topping + " added successfully!");
+        }
+    }
+
     private void addDrink() {
 
         System.out.println("""
@@ -375,7 +426,6 @@ public class UserInterface {
 
         System.out.println(chips.getDescription() + " added to order.");
     }
-
 
     // --------------------------------------------------- input helpers
 
