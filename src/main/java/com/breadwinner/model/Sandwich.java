@@ -41,6 +41,17 @@ public class Sandwich  implements Product {
         return toppings;
     }
 
+    public boolean hasTopping(String name) {
+
+        for (Topping topping : toppings) {
+            if (topping.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void addTopping(Topping topping) {
         toppings.add(topping);
     }
