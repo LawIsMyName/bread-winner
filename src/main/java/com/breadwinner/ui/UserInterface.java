@@ -210,6 +210,54 @@ public class UserInterface {
         // TODO: Add sandwich to order
     }
 
+    private void selectMeats(Sandwich sandwich) {
+
+        while (true) {
+
+            System.out.println("""
+
+            =====================================================================
+                                         BREADWINNER
+                                         SELECT MEATS
+            =====================================================================
+
+                                     [1] Steak
+                                     [2] Ham
+                                     [3] Salami
+                                     [4] Roast Beef
+                                     [5] Chicken
+                                     [6] Bacon
+
+                                     [0] Done
+
+            =====================================================================
+            """);
+
+            int choice = promptForChoice("Select meat: ", 0, 6);
+
+            if (choice == 0) {
+                return;
+            }
+
+            String meat = switch (choice) {
+                case 1 -> "Steak";
+                case 2 -> "Ham";
+                case 3 -> "Salami";
+                case 4 -> "Roast Beef";
+                case 5 -> "Chicken";
+                case 6 -> "Bacon";
+                default -> "";
+            };
+
+            boolean extra = promptForYesNo("Extra " + meat + "? (Y/N): ");
+
+            PremiumTopping topping = new PremiumTopping(meat, extra, "Meat");
+            sandwich.addTopping(topping);
+
+            System.out.println("\n" + meat + " added successfully!");
+        }
+    }
+
     private void selectCheeses(Sandwich sandwich) {
 
         while (true) {
