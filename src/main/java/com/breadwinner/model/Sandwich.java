@@ -66,4 +66,9 @@ public class Sandwich  implements Product {
 
         return total;
     }
+
+    @Override
+    public String getDescription() {
+        return size + "\" Sandwich on " + bread;
+    }
 }
