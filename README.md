@@ -233,10 +233,10 @@ Order total: $17.75
 ![Bread Types](images/BreadTypes.png)
 
 
-![Sandwich Size](images/SandwichSize%20.png)
+![Sandwich Size](images/SandwichSize.png)
 
 
-![Meat Types](images/MeatTypes%20.png)
+![Meat Types](images/MeatTypes.png)
 
 
 ![Toppings Menu](images/ToppingsMenu.png)
@@ -251,7 +251,7 @@ Order total: $17.75
 
 ## Class Diagram
 
-![Class Diagram](images/Diagram.png)![UpdatedDiagram.png](images/UpdatedDiagram.png)
+![UpdatedDiagram.png](images/UpdatedDiagram.png)
 
 ## Technologies Used
 
