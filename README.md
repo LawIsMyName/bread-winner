@@ -251,7 +251,7 @@ Order total: $17.75
 
 ## Class Diagram
 
-![Class Diagram](images/Diagram.png)
+![Class Diagram](images/Diagram.png)![UpdatedDiagram.png](images/UpdatedDiagram.png)
 
 ## Technologies Used
 

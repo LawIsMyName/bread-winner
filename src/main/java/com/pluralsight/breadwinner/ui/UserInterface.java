@@ -1,16 +1,16 @@
-package com.breadwinner.ui;
+package com.pluralsight.breadwinner.ui;
 
-import com.breadwinner.data.ReceiptWriter;
-import com.breadwinner.model.Chips;
-import com.breadwinner.model.Drink;
-import com.breadwinner.model.Order;
-import com.breadwinner.model.PremiumTopping;
-import com.breadwinner.model.Product;
-import com.breadwinner.model.RegularTopping;
-import com.breadwinner.model.Sandwich;
-import com.breadwinner.model.WinnersBLT;
-import com.breadwinner.model.WinnersPhilly;
-import com.breadwinner.model.Topping;
+import com.pluralsight.breadwinner.data.ReceiptWriter;
+import com.pluralsight.breadwinner.model.Chips;
+import com.pluralsight.breadwinner.model.Drink;
+import com.pluralsight.breadwinner.model.Order;
+import com.pluralsight.breadwinner.model.PremiumTopping;
+import com.pluralsight.breadwinner.model.Product;
+import com.pluralsight.breadwinner.model.RegularTopping;
+import com.pluralsight.breadwinner.model.Sandwich;
+import com.pluralsight.breadwinner.model.WinnersBLT;
+import com.pluralsight.breadwinner.model.WinnersPhilly;
+import com.pluralsight.breadwinner.model.Topping;
 
 import java.math.BigDecimal;
 import java.util.Scanner;
@@ -281,12 +281,12 @@ public class UserInterface {
         while (true) {
 
             System.out.println("""
-
-                ====================================================================================================
-                                                       BREADWINNER
-                                                 CUSTOMIZE SIGNATURE SANDWICH
-                ====================================================================================================
-                """);
+                    
+                    ====================================================================================================
+                                                           BREADWINNER
+                                                     CUSTOMIZE SIGNATURE SANDWICH
+                    ====================================================================================================
+                    """);
 
             System.out.println(sandwich.getDescription());
             System.out.println("Toasted: " + (sandwich.isToasted() ? "Yes" : "No"));
@@ -306,22 +306,22 @@ public class UserInterface {
             System.out.printf("%nCurrent price: $%.2f%n", sandwich.getPrice());
 
             System.out.println("""
-
-                ====================================================================================================
-
-                                              [1] Add Meats
-                                              [2] Add Cheeses
-                                              [3] Add Regular Toppings
-                                              [4] Add Sauces
-                                              [5] Add Sides
-                                              [6] Remove Topping
-                                              [7] Change Toasted Option
-                                              [8] Confirm Sandwich
-
-                                              [0] Cancel Sandwich
-
-                ====================================================================================================
-                """);
+                    
+                    ====================================================================================================
+                    
+                                                  [1] Add Meats
+                                                  [2] Add Cheeses
+                                                  [3] Add Regular Toppings
+                                                  [4] Add Sauces
+                                                  [5] Add Sides
+                                                  [6] Remove Topping
+                                                  [7] Change Toasted Option
+                                                  [8] Confirm Sandwich
+                    
+                                                  [0] Cancel Sandwich
+                    
+                    ====================================================================================================
+                    """);
 
             int choice = promptForChoice("Select an option: ", 0, 8);
 
@@ -355,12 +355,12 @@ public class UserInterface {
         }
 
         System.out.println("""
-
-            ====================================================================================================
-                                                   BREADWINNER
-                                                 REMOVE TOPPING
-            ====================================================================================================
-            """);
+                
+                ====================================================================================================
+                                                       BREADWINNER
+                                                     REMOVE TOPPING
+                ====================================================================================================
+                """);
 
         for (int i = 0; i < sandwich.getToppings().size(); i++) {
 

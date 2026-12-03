@@ -1,4 +1,4 @@
-package com.breadwinner.model;
+package com.pluralsight.breadwinner.model;
 
 import java.math.BigDecimal;
 

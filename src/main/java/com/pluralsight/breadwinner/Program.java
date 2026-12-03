@@ -1,7 +1,6 @@
-package com.breadwinner;
+package com.pluralsight.breadwinner;
 
-import com.breadwinner.model.*;
-import com.breadwinner.ui.UserInterface;
+import com.pluralsight.breadwinner.ui.UserInterface;
 
 public class Program {
     public static void main(String[] args) {
