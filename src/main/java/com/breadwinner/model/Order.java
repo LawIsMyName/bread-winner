@@ -45,6 +45,8 @@ public class Order {
             summary.append("\n");
         }
 
+        summary.append(String.format("Order total: $%.2f%n", getTotal()));
+
         return summary.toString();
     }
 
