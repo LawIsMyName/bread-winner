@@ -51,7 +51,7 @@ public class ReceiptWriter {
             return true;
 
         } catch (IOException e) {
-            System.out.println("\nUnable to save receipt: " + e.getMessage());
+            System.out.println("\nUnable to save receipt: ");
             return false;
         }
     }
