@@ -1,0 +1,28 @@
+=====================================================================
+                             BREADWINNER
+                          CUSTOMER RECEIPT
+=====================================================================
+
+Date: 12/04/2026 10:40:05
+
+8" Sandwich on White - $12.50
+  Toasted: Yes
+  - Ham: $2.00
+  - Salami: $2.00
+  - Provolone: $1.50
+  - Lettuce: $0.00
+  - Onions: $0.00
+  - Mayo: $0.00
+  - Mustard: $0.00
+  - Vinaigrette (On the Side): $0.00
+
+Medium Root Beer - $2.50
+
+BBQ Chips - $1.50
+
+Order total: $16.50
+
+=====================================================================
+                  THANK YOU FOR YOUR ORDER!
+                   GREATNESS BETWEEN TWO SLICES
+=====================================================================

@@ -197,6 +197,7 @@ if (!hasTopping(topping.getName())) {
 toppings.add(topping);
 }
 ```
+While testing my application, I noticed that customers could accidentally add the same topping multiple times. I created a helper method that checks whether a topping already exists before adding it.
 
 ## Input Validation
 
@@ -266,7 +267,7 @@ Order total: $17.75
 
 ## Class Diagram
 
-![UpdatedDiagram.png](images/UpdatedDiagram.png)
+![FixedClassDiagram.png](images/FixedClassDiagram.png)
 
 ## Technologies Used
 
@@ -288,15 +289,7 @@ Order total: $17.75
 5. Run the application.
 6. Follow the console prompts to create and complete an order.
 
-## Challenges and Lessons Learned
 
-Throughout the development of Breadwinner, I learned how to organize a larger Java application using multiple classes, interfaces, and abstract classes.
-
-One of the challenges I encountered was preventing duplicate toppings while still allowing customers to select extra portions. I addressed this by checking whether a topping already exists before adding it to a sandwich.
-
-I also learned how to separate responsibilities between classes, calculate prices accurately using `BigDecimal`, and create reusable methods to improve code readability and reduce repetition.
-
-This project helped strengthen my understanding of object-oriented programming and how its concepts can be applied to a real-world application.
 
 ---
 
