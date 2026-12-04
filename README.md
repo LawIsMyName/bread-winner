@@ -180,8 +180,23 @@ The `Product` interface defines the `getPrice()` and `getDescription()` methods 
 The `Order` class stores sandwiches, drinks, and chips in a single `ArrayList<Product>`. Each product calculates its own price using its implementation of the `getPrice()` method.
 
 ## Interesting Code
+```java
+ public boolean hasTopping(String name) {
 
-//TODO
+    for (Topping topping : toppings) {
+        if (topping.getName().equalsIgnoreCase(name)) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+public void addTopping(Topping topping) {
+if (!hasTopping(topping.getName())) {
+toppings.add(topping);
+}
+```
 
 ## Input Validation
 
